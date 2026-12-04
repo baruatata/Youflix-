@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { T } from "./i18n.js";
-import { PROMOS, VIDEOS } from "./catalog.js";
+import { VIDEOS } from "./catalog.js";
 import { supabase } from "./supabase.js";
 import { canonicalGenre } from "./utils.js";
 
@@ -185,7 +185,7 @@ export function StoreProvider({ children }) {
     const remote = state.media || [];
     return remote.length ? remote : VIDEOS.concat(state.custom || []);
   }, [state.media, state.custom]);
-  const promos = useMemo(() => (state.promos || []).concat(PROMOS.filter((p) => !(state.hidePromos || []).includes(p.id))), [state.hidePromos, state.promos]);
+  const promos = useMemo(() => (state.promos || []).filter((p) => !!p.video), [state.promos]);
   const me = useMemo(() => state.users.find((u) => u.id === state.me) || null, [state.users, state.me]);
 
   const logout = useCallback(async () => {
