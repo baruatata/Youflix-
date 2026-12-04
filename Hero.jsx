@@ -5,8 +5,9 @@ export default function Hero({ onOpen }) {
   const { promos, videos, t } = useStore();
   const [i, setI] = useState(0);
   const x0 = useRef(null);
-  const featured = videos.find((v) => v.featured) || videos[0] || null;
   const n = promos.length;
+  const activePromo = promos.length ? promos[i % promos.length] : null;
+  const featured = (activePromo?.media_id && videos.find((v) => String(v.id) === String(activePromo.media_id))) || videos.find((v) => v.featured) || videos[0] || null;
 
   useEffect(() => {
     if (n < 2) return undefined;
