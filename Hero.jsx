@@ -56,13 +56,7 @@ export default function Hero({ onOpen }) {
         </div>
       )) : <div className="slide promo on" aria-hidden="true" />}
       <div className="hero-shade" />
-      <div className="hero-copy">
-        <div className="hero-tags">
-          <span className="hero-featured">YOUFLIX • BURUDANI BILA KIKOMO</span>
-          {featured?.genre && <span className="hero-category">{featured.genre}</span>}
-        </div>
-        <h1>{featured?.title || "Karibu Youflix"}</h1>
-        <p>{featured?.desc || "Tazama filamu, tamthilia, mawaidha na burudani mbalimbali."}</p>
+      <div className="hero-copy hero-buttons-only">
         <div className="hero-actions">
           {featured && <button className="hero-watch" onClick={() => onOpen(featured.id)}>
             <span className="hero-play-icon" aria-hidden="true">▶</span><span>{t("play")}</span>
