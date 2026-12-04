@@ -24,7 +24,6 @@ export default function Drawer({ open, onClose, route, filt, onCategory, onSearc
         <p className="dr-h">MENYU KUU</p>
         <a href="#home" className={home && filt === "all" ? "on" : ""} onClick={(e) => { e.preventDefault(); onCategory("all"); }}><Icon name="home" /><span>{t("nav_home")}</span></a>
         <a href="#movies" className={route === "movies" ? "on" : ""} onClick={onClose}><Icon name="movies" /><span>{t("nav_movies")}</span></a>
-        <a href="#saved" className={route === "saved" ? "on" : ""} onClick={onClose}><Icon name="mylist" /><span>Zilizohifadhiwa</span></a>\n        <a href="#liked" className={route === "liked" ? "on" : ""} onClick={onClose}><Icon name="fire" /><span>Nilizopenda</span></a>
         <div className="dr-sep" /><p className="dr-h">MAKUNDI MAARUFU</p>
         {CATS.map(([k, icon, label]) => cat(k, icon, t(label)))}
         <div className="dr-sep" />
