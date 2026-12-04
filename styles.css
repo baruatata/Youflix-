@@ -307,3 +307,7 @@ main#app{max-width:none;margin-left:270px;padding:84px 28px 20px}
 }
 @media(max-width:380px){.top .brand{width:126px}.pill.red{padding:8px 11px;font-size:12px}.hero{min-height:280px}.hero-copy{bottom:35px}}
 @media(min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.card-info{padding:10px 11px 12px;min-width:0}
+.card-info strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#f2f2f5;font-size:13px;line-height:1.4;font-weight:700}
+.card-info small{display:block;padding:5px 0 0!important;color:#92929c!important;font-size:11px!important}
