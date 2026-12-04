@@ -13,10 +13,6 @@ export default function Player({ video, onClose }) {
   const [locked, setLocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [clock, setClock] = useState(Date.now());
-  const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [likeBusy, setLikeBusy] = useState(false);
-  const [saveBusy, setSaveBusy] = useState(false);
   const el = useRef(null);
   const last = useRef(0);
   const watchSessionId = useRef(null);
@@ -129,41 +125,6 @@ export default function Player({ video, onClose }) {
   }, [state.me, activePackage, video.remote, video.id]);
 
   const meta = [video.genre, video.year, video.dur].filter(Boolean).join(" • ");
-  useEffect(() => {
-    let alive = true;
-    if (!state.me || !video.remote || !supabase) { setLiked(false); setSaved(false); return; }
-    Promise.all([
-      supabase.from("media_likes").select("media_id").eq("user_id", state.me).eq("media_id", video.id).maybeSingle(),
-      supabase.from("watchlist").select("media_id").eq("user_id", state.me).eq("media_id", video.id).maybeSingle(),
-    ]).then(([likeResult, saveResult]) => {
-      if (!alive) return;
-      setLiked(!!likeResult.data);
-      setSaved(!!saveResult.data);
-    });
-    return () => { alive = false; };
-  }, [state.me, video.id, video.remote]);
-  const toggleLike = async () => {
-    if (!state.me) { notify("Ingia kwenye akaunti ili kuweka Like."); return; }
-    if (likeBusy) return;
-    setLikeBusy(true);
-    const result = liked
-      ? await supabase.from("media_likes").delete().eq("user_id", state.me).eq("media_id", video.id)
-      : await supabase.from("media_likes").insert({ user_id: state.me, media_id: video.id });
-    if (result.error) notify(result.error.message || "Like haikuhifadhiwa.");
-    else setLiked(!liked);
-    setLikeBusy(false);
-  };
-  const toggleSave = async () => {
-    if (!state.me) { notify("Ingia kwenye akaunti ili kuhifadhi video."); return; }
-    if (saveBusy) return;
-    setSaveBusy(true);
-    const result = saved
-      ? await supabase.from("watchlist").delete().eq("user_id", state.me).eq("media_id", video.id)
-      : await supabase.from("watchlist").insert({ user_id: state.me, media_id: video.id });
-    if (result.error) notify(result.error.message || "Video haijahifadhiwa.");
-    else { setSaved(!saved); notify(saved ? "Imeondolewa kwenye orodha" : "Imehifadhiwa kwenye orodha"); }
-    setSaveBusy(false);
-  };
   const shareVideo = async () => {
     const url = window.location.origin + window.location.pathname + "#video-" + video.id;
     try {
@@ -251,8 +212,6 @@ export default function Player({ video, onClose }) {
       <h2>{video.title}</h2>
       <p className="meta"><span>{video.genre || "Youflix"}</span>{meta && <>　•　{meta}</>}</p>
       <div className="player-actions">
-        <button type="button" className={liked ? "player-action active" : "player-action"} onClick={toggleLike} disabled={likeBusy}><span>♧</span> {liked ? "Umeipenda" : "Like"}</button>
-        <button type="button" className={saved ? "player-action active" : "player-action"} onClick={toggleSave} disabled={saveBusy}><span>♧</span> {saved ? "Imehifadhiwa" : "Save"}</button>
         <button type="button" className="player-action" onClick={shareVideo}><span>↗</span> Share</button>
       </div>
       {video.desc && <p className="player-description">{video.desc}</p>}
