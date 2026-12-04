@@ -360,3 +360,8 @@ main#app{max-width:none;margin-left:270px;padding:84px 28px 20px}
   .hero-feature .hero-play-icon,.hero-feature .hero-bookmark{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.hero-feature .slide{transition:none}}
+
+/* Kitufe cha Cheza kiwe kifupi na kidogo kwenye Hero. */
+.hero-feature .hero-watch{min-height:50px;height:50px;min-width:0;padding:10px 20px;border-radius:14px;font-size:18px;gap:9px}
+.hero-feature .hero-play-icon{font-size:20px}
+@media(max-width:899px){.hero-feature .hero-watch{height:46px;min-height:46px;padding:9px 17px;font-size:16px;border-radius:13px}.hero-feature .hero-play-icon{font-size:18px}}
