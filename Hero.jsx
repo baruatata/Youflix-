@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useStore } from "./store.jsx";
 
 export default function Hero({ onOpen }) {
-  const { promos, videos, t, state, update, notify } = useStore();
+  const { promos, videos, t } = useStore();
   const [i, setI] = useState(0);
   const x0 = useRef(null);
   const n = promos.length;
   const activePromo = promos.length ? promos[i % promos.length] : null;
-  const featured = (activePromo?.media_id && videos.find((v) => String(v.id) === String(activePromo.media_id))) || videos.find((v) => v.featured) || videos[0] || null;
+  const featured = activePromo?.media_id ? videos.find((v) => String(v.id) === String(activePromo.media_id)) || null : null;
 
   useEffect(() => {
     if (n < 2) return undefined;
@@ -39,14 +39,6 @@ export default function Hero({ onOpen }) {
           {featured && <>
           <button className="hero-watch" onClick={() => onOpen(featured.id)}>
             <span className="hero-play-icon" aria-hidden="true">▶</span><span>{t("play")}</span>
-          </button>
-          <button className="hero-list" onClick={() => {
-            const saved = (state.list || []).includes(featured.id);
-            update({ list: saved ? state.list.filter((id) => id !== featured.id) : [...(state.list || []), featured.id] });
-            notify(saved ? "Imeondolewa kwenye orodha" : "Imeongezwa kwenye orodha");
-          }}>
-            <span className="hero-bookmark" aria-hidden="true">{(state.list || []).includes(featured.id) ? "✓" : "♧"}</span>
-            <span>{(state.list || []).includes(featured.id) ? "Imehifadhiwa" : "Ongeza kwenye orodha"}</span>
           </button>
           </>}
         </div>
