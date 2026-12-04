@@ -124,14 +124,14 @@ export function StoreProvider({ children }) {
     const loadBanners = async () => {
       const currentRequest = ++requestId;
       let result = await supabase.from("hero_banners")
-        .select("id,title,subtitle,image_url,is_active,sort_order,storage_path")
+        .select("id,title,subtitle,image_url,video_url,is_active,sort_order,storage_path")
         .eq("is_active", true)
         .order("sort_order", { ascending: true });
       // Ikiwa schema ya storage_path haipo kwenye mazingira fulani, endelea kutumia image_url.
       if (result.error) {
         console.warn("Youflix hero extended query failed; retrying compatible query:", result.error);
         result = await supabase.from("hero_banners")
-          .select("id,title,subtitle,image_url,is_active,sort_order")
+          .select("id,title,subtitle,image_url,video_url,is_active,sort_order")
           .eq("is_active", true)
           .order("sort_order", { ascending: true });
       }
@@ -141,21 +141,14 @@ export function StoreProvider({ children }) {
         retryTimer = setTimeout(loadBanners, 8000);
         return;
       }
-      const remote = result.data.map((b) => {
-        const storageUrl = b.storage_path
-          ? supabase.storage.from("hero-banners").getPublicUrl(b.storage_path).data?.publicUrl
-          : "";
-        // Tumia URL ya faili asili moja kwa moja ili kuepuka hitilafu za image-transform.
-        // Picha hazibadilishwi; ukubwa wa kuonyeshwa unadhibitiwa na Hero kwenye ukurasa.
-        return {
-          id: b.id,
-          img: storageUrl || b.image_url || "",
-          fallbackImg: b.image_url || storageUrl || "",
-          alt: b.title || b.subtitle || "Youflix",
-          remote: true,
-          storage_path: b.storage_path || null,
-        };
-      }).filter((b) => !!b.img);
+      const remote = result.data.map((b) => ({
+        id: b.id,
+        video: b.video_url || "",
+        img: b.image_url || "",
+        alt: b.title || "Youflix",
+        remote: true,
+        storage_path: b.storage_path || null,
+      })).filter((b) => !!b.video);
       setState((s) => ({ ...s, promos: remote }));
       if (!remote.length) retryTimer = setTimeout(loadBanners, 8000);
     };
