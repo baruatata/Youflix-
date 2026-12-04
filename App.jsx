@@ -11,9 +11,8 @@ import Home from "./Home.jsx";
 import Settings from "./Settings.jsx";
 import Join from "./Join.jsx";
 import { useStore } from "./store.jsx";
-import { supabase } from "./supabase.js";
 
-const ROUTES = ["home", "movies", "saved", "liked", "settings", "join"];
+const ROUTES = ["home", "movies", "settings", "join"];
 const readRoute = () => {
   const r = (location.hash || "#home").slice(1);
   return ROUTES.includes(r) ? r : "home";
@@ -38,29 +37,8 @@ export default function App() {
   const [playingId, setPlayingId] = useState(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-  const [savedVideos, setSavedVideos] = useState([]);
-  const [likedVideos, setLikedVideos] = useState([]);
 
   useEffect(() => { setSearchOpen(false); setQuery(""); window.scrollTo(0, 0); }, [route]);
-  useEffect(() => {
-    let alive = true;
-    const loadPersonalLists = async () => {
-      if (!me?.id || !supabase) { setSavedVideos([]); setLikedVideos([]); return; }
-      const [savedResult, likedResult] = await Promise.all([
-        supabase.from("watchlist").select("media_id").eq("user_id", me.id),
-        supabase.from("media_likes").select("media_id").eq("user_id", me.id),
-      ]);
-      if (!alive) return;
-      if (savedResult.error) notify("Orodha ya video ulizohifadhi haijapatikana.");
-      if (likedResult.error) notify("Orodha ya video ulizopenda haijapatikana.");
-      const byId = new Map(videos.map((video) => [String(video.id), video]));
-      setSavedVideos((savedResult.data || []).map((row) => byId.get(String(row.media_id))).filter(Boolean));
-      setLikedVideos((likedResult.data || []).map((row) => byId.get(String(row.media_id))).filter(Boolean));
-    };
-    loadPersonalLists();
-    return () => { alive = false; };
-  }, [me?.id, videos, route, notify]);
-
   const playing = playingId ? videos.find((v) => v.id === playingId) : null;
   const overlay = !!playing || authOpen || adminOpen;
   useEffect(() => { document.body.style.overflow = overlay ? "hidden" : ""; }, [overlay]);
