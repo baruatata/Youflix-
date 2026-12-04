@@ -4,10 +4,10 @@ import { useStore } from "./store.jsx";
 
 const CATS = [
   ["drama", "drama", "c_drama"],
-  ["mawaidha", "book-open", "c_story"],
+  ["mawaidha", "story", "c_story"],
   ["movie", "movies", "c_movie"],
   ["comedy", "comedy", "c_comedy"],
-  ["documentary", "book-open", "Documentary"],
+  ["documentary", "story", "Documentary"],
 ];
 
 export default function Drawer({ open, onClose, route, filt, onCategory, onSearch, onLogin }) {
@@ -24,7 +24,7 @@ export default function Drawer({ open, onClose, route, filt, onCategory, onSearc
   return (
     <>
       <div className={"scrim" + (open ? " on" : "")} onClick={onClose} />
-      <aside className={"drawer" + (open ? " on" : "")} aria-label={t("menu")} aria-hidden={!open}>
+      <aside className={"drawer" + (open ? " on" : "")} aria-label={t("menu")}>
         <div className="dr-head">
           <a className="brand" href="#home" aria-label="Youflix" onClick={onClose} />
           <button className="icon-btn" aria-label={t("close")} onClick={onClose}><Icon name="back" /></button>
