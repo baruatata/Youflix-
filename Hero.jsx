@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStore } from "./store.jsx";
 
 export default function Hero({ onOpen }) {
-  const { promos, videos, t } = useStore();
+  const { promos, videos, t, state, update, notify } = useStore();
   const [i, setI] = useState(0);
   const x0 = useRef(null);
   const n = promos.length;
@@ -38,6 +38,14 @@ export default function Hero({ onOpen }) {
         <div className="hero-actions">
           {featured && <button className="hero-watch" onClick={() => onOpen(featured.id)}>
             <span className="hero-play-icon" aria-hidden="true">▶</span><span>{t("play")}</span>
+          </button>
+          <button className="hero-list" onClick={() => {
+            const saved = (state.list || []).includes(featured.id);
+            update({ list: saved ? state.list.filter((id) => id !== featured.id) : [...(state.list || []), featured.id] });
+            notify(saved ? "Imeondolewa kwenye orodha" : "Imeongezwa kwenye orodha");
+          }}>
+            <span className="hero-bookmark" aria-hidden="true">{(state.list || []).includes(featured.id) ? "✓" : "♧"}</span>
+            <span>{(state.list || []).includes(featured.id) ? "Imehifadhiwa" : "Ongeza kwenye orodha"}</span>
           </button>}
         </div>
       </div>
