@@ -124,14 +124,14 @@ export function StoreProvider({ children }) {
     const loadBanners = async () => {
       const currentRequest = ++requestId;
       let result = await supabase.from("hero_banners")
-        .select("id,title,subtitle,image_url,video_url,is_active,sort_order,storage_path")
+        .select("id,title,subtitle,image_url,video_url,media_id,is_active,sort_order,storage_path")
         .eq("is_active", true)
         .order("sort_order", { ascending: true });
       // Ikiwa schema ya storage_path haipo kwenye mazingira fulani, endelea kutumia image_url.
       if (result.error) {
         console.warn("Youflix hero extended query failed; retrying compatible query:", result.error);
         result = await supabase.from("hero_banners")
-          .select("id,title,subtitle,image_url,video_url,is_active,sort_order")
+          .select("id,title,subtitle,image_url,video_url,media_id,is_active,sort_order")
           .eq("is_active", true)
           .order("sort_order", { ascending: true });
       }
@@ -144,6 +144,7 @@ export function StoreProvider({ children }) {
       const remote = result.data.map((b) => ({
         id: b.id,
         video: b.video_url || "",
+        media_id: b.media_id || null,
         img: b.image_url || "",
         alt: b.title || "Youflix",
         remote: true,
