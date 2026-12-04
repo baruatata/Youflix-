@@ -36,7 +36,8 @@ export default function Hero({ onOpen }) {
       <div className="hero-shade" />
       <div className="hero-copy hero-buttons-only">
         <div className="hero-actions">
-          {featured && <button className="hero-watch" onClick={() => onOpen(featured.id)}>
+          {featured && <>
+          <button className="hero-watch" onClick={() => onOpen(featured.id)}>
             <span className="hero-play-icon" aria-hidden="true">▶</span><span>{t("play")}</span>
           </button>
           <button className="hero-list" onClick={() => {
@@ -46,7 +47,8 @@ export default function Hero({ onOpen }) {
           }}>
             <span className="hero-bookmark" aria-hidden="true">{(state.list || []).includes(featured.id) ? "✓" : "♧"}</span>
             <span>{(state.list || []).includes(featured.id) ? "Imehifadhiwa" : "Ongeza kwenye orodha"}</span>
-          </button>}
+          </button>
+          </>}
         </div>
       </div>
       {n > 1 && <div className="dots">{promos.map((p, k) => (
