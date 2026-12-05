@@ -60,7 +60,7 @@ export default function App() {
     if (location.hash !== "#home") location.hash = "#home"; else window.scrollTo(0, 0);
   }, []);
   const doSearch = useCallback((q) => { setDrawer(false); setSearchOpen(true); setQuery(q); }, []);
-  const account = () => (me ? logout() : setAuthOpen(true));
+  const account = () => { if (me) { location.hash = "#settings"; } else setAuthOpen(true); };
   const open = (id) => setPlayingId(id);
 
   const q = query.trim().toLowerCase();
