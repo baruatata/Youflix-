@@ -705,3 +705,9 @@ main#app{padding-top:76px}
 .poster-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e50918;border:2px solid #ffffffd9;box-shadow:0 4px 16px #0008;z-index:2;pointer-events:none;opacity:.96}
 .poster-play i{display:block;width:0;height:0;margin-left:3px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #fff}
 .card:active .poster-play{transform:translate(-50%,-50%) scale(.92)}
+
+
+/* Ombi: ondoa tabaka jeusi linalofunika picha za Hero. */
+.hero.hero-feature{background:transparent!important}
+.hero-feature .hero-shade{background:transparent!important;opacity:0!important}
+.hero-feature .slide.promo::after{background:transparent!important}
