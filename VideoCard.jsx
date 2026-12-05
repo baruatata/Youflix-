@@ -9,10 +9,6 @@ export function Card({ video, onOpen, showMeta = true }) {
       <div className="poster" style={posterStyle(video, state.saver)} aria-label={video.title}>
         {video.featured && <span className="badge">FEATURED</span>}
       </div>
-      <div className="card-info">
-        <strong>{video.title}</strong>
-        {showMeta && <small>{video.genre || ""}{video.year ? " • " + video.year : ""}</small>}
-      </div>
     </div>
   );
 }
