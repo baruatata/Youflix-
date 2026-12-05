@@ -434,3 +434,28 @@ main#app{max-width:none;margin-left:270px;padding:84px 28px 20px}
     object-fit:contain;
   }
 }
+
+
+/* Vitendo vya video: Like, Comment na Share pamoja; kisanduku cha maoni hufunguka kwa kubonyeza Comment. */
+.social-panel{margin:0 16px 24px;padding:0;background:transparent;color:#fff}
+.social-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.social-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;flex:1 1 0;min-width:0;padding:0 10px;border:1px solid #34343e;border-radius:13px;background:#202b3d;color:#e8edf5;font:700 14px Ubuntu,system-ui,sans-serif;cursor:pointer}
+.social-action>span{font-size:19px;line-height:1}
+.social-action small{font-size:12px;color:#aeb7c5}
+.social-action.active{background:#3a1720;border-color:#e50914;color:#fff}
+.social-action:disabled{opacity:.6}
+.social-comments{margin-top:12px;padding:14px;border:1px solid #30303a;border-radius:14px;background:#111116}
+.social-comment-form{display:flex;align-items:stretch;gap:8px}
+.social-comment-form textarea{flex:1;min-width:0;resize:vertical;border-radius:10px;border:1px solid #444;padding:11px;background:#222;color:#fff;font:400 15px Ubuntu,system-ui,sans-serif}
+.social-comment-form button{border:0;border-radius:10px;padding:0 15px;background:#d71920;color:#fff;font-weight:700;cursor:pointer}
+.social-comment-form button:disabled{opacity:.55}
+.social-comment-list{margin-top:12px}
+.social-comment-list article{border-top:1px solid #333;padding:12px 0 4px;margin-top:8px}
+.social-comment-list article>div{display:flex;justify-content:space-between;gap:10px}
+.social-comment-list article b{font-size:13px}
+.social-comment-list article time{font-size:12px;color:#aaa;white-space:nowrap}
+.social-comment-list article p{margin:7px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:390px){.social-actions{gap:6px}.social-action{gap:5px;padding:0 6px;font-size:12px}.social-action>span{font-size:17px}.social-action small{font-size:11px}}
+/* Majalada ya video yahifadhi uwiano wake wa picha ya poster; yasikatwe kwenye Home Screen. */
+.grid .poster{aspect-ratio:2/3;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#111}
+@media(max-width:899px){.grid .poster{aspect-ratio:2/3;background-size:contain}}
