@@ -21,7 +21,7 @@ export function Rail({ title, items, onOpen, showMeta = true }) {
   if (!items.length) return null;
   return (
     <>
-      <h2 className="sec">{title}</h2>
+      {title ? <h2 className="sec">{title}</h2> : null}
       <div className="rail">{items.map((v) => <Card key={v.id} video={v} onOpen={onOpen} showMeta={showMeta} />)}</div>
     </>
   );
