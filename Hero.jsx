@@ -13,7 +13,7 @@ export default function Hero({onOpen}){
   return <section className="hero hero-feature hero-clean" onTouchStart={e=>x0.current=e.touches[0].clientX} onTouchEnd={end} aria-roledescription="carousel">
     {n?promos.map((item,k)=><div key={item.id??item.video} className={"slide promo"+(k===i%n?" on":"")} aria-hidden={k!==i%n}><video className="hero-image hero-video" src={item.video} autoPlay muted loop playsInline preload={k===0?"auto":"metadata"} disablePictureInPicture/></div>):<div className="slide promo on"/>}
     <div className="hero-shade"/>
-    <div className="hero-copy"><div className="hero-actions"><button className="hero-watch" onClick={()=>featured?onOpen(featured.id):location.hash="#join"}><span className="hero-play-icon">▶</span><span>Cheza</span></button></div></div>
+    <div className="hero-copy"><div className="hero-actions"><button className="hero-watch" onClick={()=>featured?onOpen(featured.id):location.hash="#join"}><span className="hero-play-icon">▶</span><span>Watch now</span></button></div></div>
     {n>1&&<div className="dots">{promos.map((item,k)=><button key={item.id??item.video} aria-label={"Tangazo "+(k+1)} className={k===i%n?"on":""} onClick={()=>setI(k)}/>)}</div>}
   </section>;
 }
