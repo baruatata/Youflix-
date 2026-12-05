@@ -51,6 +51,7 @@ export function StoreProvider({ children }) {
         id: user.id,
         name: user.user_metadata?.full_name || "Mteja",
         contact: user.user_metadata?.phone || user.phone || "",
+        avatarUrl: user.user_metadata?.avatar_url || "",
       };
       setState((s) => ({ ...s, users: [...(s.users || []).filter((x) => x.id !== u.id), u], me: u.id }));
 
