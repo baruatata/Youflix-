@@ -16,7 +16,12 @@ export default function Header({ onMenu, onSearch, onAccount, searchOpen, query,
       <div className="tr">
         {me && <NotificationCenter />}
         <button className="icon-btn mobile-search-btn" aria-label={t("search_ph")} onClick={onSearch}><Icon name="search" /></button>
-        <button className="pill red" onClick={onAccount}>{me ? "👤 " + me.name.split(" ")[0] : t("login")}</button>
+        <button className={me ? "profile-pill" : "pill red"} onClick={onAccount} aria-label={me ? "Fungua akaunti" : t("login")}>
+          {me ? <>
+            <span className="header-avatar">{me.avatarUrl ? <img src={me.avatarUrl} alt="" /> : <span>{(me.name || "M").trim().charAt(0).toUpperCase()}</span>}</span>
+            <span className="profile-pill-name">{(me.name || "Akaunti").trim().split(" ")[0]}</span>
+          </> : t("login")}
+        </button>
       </div>
     </header>
     {searchOpen && <div className="searchbar"><input id="q" type="search" autoComplete="off" autoFocus value={query}
