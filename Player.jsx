@@ -212,11 +212,8 @@ export default function Player({ video, onClose }) {
     <div className="player-info">
       <h2>{video.title}</h2>
       <p className="meta"><span>{video.genre || "Youflix"}</span>{meta && <>　•　{meta}</>}</p>
-      <div className="player-actions">
-        <button type="button" className="player-action" onClick={shareVideo}><span>↗</span> Share</button>
-      </div>
       {video.desc && <p className="player-description">{video.desc}</p>}
     </div>
-    <SocialPanel mediaId={video.id} />
+    <SocialPanel mediaId={video.id} onShare={shareVideo} />
   </div></div>;
 }
