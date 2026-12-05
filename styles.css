@@ -684,3 +684,18 @@ main#app{padding-top:76px}
 .category-catalog{background:#0b0b0e;padding:28px clamp(14px,3vw,36px)}
 @media(max-width:760px){.hero.hero-feature{height:420px;min-height:420px;max-height:420px}.hero-feature .hero-copy{left:18px;right:18px;bottom:45px}.hero-feature .hero-copy h1{font-size:clamp(29px,8vw,42px)}.hero-feature .hero-copy p{font-size:13px}.dig-watch{padding:39px 13px}.dig-watch .rail{justify-content:flex-start;gap:11px}.dig-watch .rail .card{flex-basis:140px}.dig-benefits{grid-template-columns:1fr;gap:22px;padding:38px 18px 44px}.dig-devices{min-height:220px}.dig-tv{height:195px;padding:17px}.dig-mobile{width:83px;height:150px;right:0}.dig-mobile i{height:21px}.dig-movies{padding:40px 13px}.dig-movies .rail{gap:10px}.dig-movies .rail .card{flex-basis:132px}.dig-plans{padding:40px 13px}.dig-plan-grid{gap:10px}.dig-plan-grid article{padding:21px 10px 17px}}
 @media(max-width:350px){.dig-plan-grid{grid-template-columns:1fr}}
+
+/* Marekebisho ya ombi: Hero ibaki na kitufe cha Cheza pekee, bila fremu ya video. */
+.hero.hero-clean{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+.hero-clean .slide,.hero-clean .hero-image,.hero-clean video{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+.hero-clean .hero-copy{left:0!important;right:0!important;bottom:clamp(30px,5vw,62px)!important;max-width:none!important;text-align:center!important}
+.hero-clean .hero-actions{justify-content:center!important}
+.hero-clean .hero-watch{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.profile-wrap{position:relative;display:flex;align-items:center}
+.profile-icon-btn{width:42px;height:42px}
+.profile-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:120;min-width:190px;padding:13px;border:1px solid #ffffff24;border-radius:10px;background:#171b25;color:#fff;box-shadow:0 14px 35px #0009;display:grid;gap:10px}
+.profile-menu strong{font-size:13px;padding:3px 5px;overflow-wrap:anywhere}
+.profile-menu button{width:100%;padding:11px 12px;border:0;border-radius:7px;background:#e50918;color:#fff;text-align:left;font-size:13px;cursor:pointer}
+.dig-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.dig-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dig-plan-grid article{padding:18px 7px 15px}.dig-plan-grid article strong{font-size:clamp(18px,5vw,26px)}.dig-plan-grid article button{font-size:11px;padding:10px 5px}}
+@media(max-width:350px){.dig-plan-grid{grid-template-columns:1fr}}
