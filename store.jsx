@@ -147,6 +147,8 @@ export function StoreProvider({ children }) {
         video: b.video_url || "",
         media_id: b.media_id || null,
         img: b.image_url || "",
+        title: b.title || "",
+        subtitle: b.subtitle || "",
         alt: b.title || "Youflix",
         remote: true,
         storage_path: b.storage_path || null,
