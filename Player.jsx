@@ -3,6 +3,7 @@ import { useStore } from "./store.jsx";
 import { ytId } from "./utils.js";
 import MuxPlayer from "@mux/mux-player-react";
 import { supabase } from "./supabase.js";
+import SocialPanel from "./SocialPanel.jsx";
 
 export default function Player({ video, onClose }) {
   const { state, update, t, notify } = useStore();
@@ -216,5 +217,6 @@ export default function Player({ video, onClose }) {
       </div>
       {video.desc && <p className="player-description">{video.desc}</p>}
     </div>
+    <SocialPanel mediaId={video.id} />
   </div></div>;
 }
