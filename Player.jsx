@@ -125,7 +125,7 @@ export default function Player({ video, onClose }) {
     }
   }, [state.me, activePackage, video.remote, video.id]);
 
-  const meta = [video.genre, video.year, video.dur].filter(Boolean).join(" • ");
+  const meta = [video.year, video.dur].filter(Boolean).join(" • ");
   const shareVideo = async () => {
     const url = window.location.origin + window.location.pathname + "#video-" + video.id;
     try {
