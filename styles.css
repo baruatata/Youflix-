@@ -510,3 +510,126 @@ main#app{max-width:none;margin-left:270px;padding:84px 28px 20px}
  .top{gap:2px;padding:0 6px}
  .brand{width:132px}
 }
+
+
+/* DIGIFLEX-STYLE PREVIEW — redesign ya muonekano pekee; mifumo ya Youflix imehifadhiwa */
+:root{
+  --bg:#090a0e;--card:#151820;--sidebar:#0d1017;--red:#e50918;
+  --mut:#a7aab4;--tx:#f7f7fa;--line:#ffffff16;
+}
+html,body{background:var(--bg);color:var(--tx)}
+body{padding-bottom:0}
+.top{
+  height:76px;padding:0 clamp(14px,3vw,42px);gap:18px;
+  background:rgba(8,10,15,.94);border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px #0005;backdrop-filter:blur(18px)
+}
+.top .brand{width:184px;height:44px;flex:0 0 184px}
+.top-search{max-width:560px;height:46px;border-radius:8px;background:#151923;border-color:#303542}
+.top-search input{font-size:14px}
+.top-search button{font-size:23px}
+.tr{gap:12px}
+.pill.red{border-radius:7px;background:var(--red);padding:12px 20px}
+.profile-pill{border-radius:8px;background:#171b25;border-color:#303542}
+.drawer{
+  width:250px;background:linear-gradient(180deg,#11151e,#0b0d12 70%);
+  border-right:1px solid var(--line);padding-top:14px
+}
+.dr-search{border-radius:7px;background:#171b25;border-color:#303542}
+.dr-nav{gap:5px;padding:16px 12px}
+.dr-nav a{border-radius:7px;padding:13px 14px;font-size:14px;color:#c4c7d0}
+.dr-nav a.on{background:linear-gradient(90deg,#b80d19,#e50918);color:#fff;box-shadow:0 7px 18px #e5091833}
+.dr-h{padding-left:15px;color:#777e8d}
+main#app{padding-top:76px}
+.hero.hero-feature{
+  height:clamp(360px,42vw,520px);min-height:360px;max-height:520px;
+  border-radius:0 0 12px 12px;background:#10131a
+}
+.hero-feature .slide{background-position:center 25%}
+.hero-feature .hero-image{object-fit:cover;object-position:center 28%;filter:saturate(.94)}
+.hero-feature .hero-shade{
+  background:linear-gradient(90deg,rgba(5,7,12,.88) 0%,rgba(5,7,12,.52) 37%,rgba(5,7,12,.08) 78%),
+  linear-gradient(0deg,rgba(5,7,12,.72),transparent 48%)
+}
+.hero-feature .hero-copy{
+  left:clamp(24px,5vw,76px);right:24px;bottom:clamp(30px,5vw,64px);
+  max-width:560px;text-align:left
+}
+.hero-feature .hero-copy h1{font-size:clamp(30px,4.2vw,54px);line-height:1.08;text-shadow:0 4px 22px #000}
+.hero-feature .hero-copy p{font-size:15px;line-height:1.65;color:#d1d4dc;max-width:490px}
+.hero-feature .hero-actions{justify-content:flex-start}
+.hero-feature .hero-watch{
+  min-width:164px;height:52px;border-radius:7px;background:#e50918;
+  box-shadow:0 8px 22px #e509183d;font-size:16px
+}
+.hero-feature .dots{justify-content:flex-end;right:28px;bottom:22px}
+.hero-feature .dots button{width:8px;height:8px;border-radius:50%;background:#ffffff70}
+.hero-feature .dots button.on{width:28px;border-radius:5px;background:#e50918}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:22px clamp(14px,3vw,36px) 8px}
+.chips .chip{min-width:112px;border:1px solid #2c313d;border-radius:7px;background:#151923;padding:11px 16px;font-size:13px}
+.chips .chip.on{background:#e50918;border-color:#e50918}
+.category-catalog{padding:4px clamp(14px,3vw,36px) 30px}
+.category-row{margin:23px 0 30px}
+.category-row-heading{margin-bottom:13px}
+.category-row-heading .sec{font-size:21px;font-weight:700}
+.category-see-all{border-radius:6px;background:transparent;border-color:#343a47;color:#c5c8d1;padding:8px 12px}
+.category-row .rail{gap:14px;padding:0 0 12px}
+.category-row .rail .card{
+  flex-basis:clamp(126px,14vw,184px);border-radius:8px;background:#141821;
+  border:1px solid #ffffff12;box-shadow:0 8px 22px #0006
+}
+.category-row .rail .poster{aspect-ratio:2/3;background-color:#20242d}
+.category-row .rail .card-info{padding:10px 10px 12px}
+.category-row .rail .card-info strong{font-size:13px;line-height:1.35}
+.category-row .rail .card:active{transform:scale(.985)}
+.grid{gap:15px}
+.grid .card{border-radius:8px;background:#141821;border-color:#ffffff13;box-shadow:0 8px 20px #0005}
+.grid .poster{background-color:#20242d}
+.grid .card small{font-size:12px;padding:9px 9px 11px}
+.foot{background:#090b10;border-top-color:#252a35;margin-top:24px}
+.foot .brand{width:190px;height:42px}
+.foot .fl a{color:#aeb3bf}
+.searchbar{top:76px;background:#0b0e14}
+.searchbar input{border-radius:7px;background:#151923;border-color:#303542}
+@media(min-width:900px){
+  .top{left:250px}
+  .drawer{top:76px;width:250px;padding-top:16px}
+  main#app{margin-left:250px;padding-top:76px}
+  .foot{margin-left:250px}
+  .searchbar{left:250px}
+  .hero.hero-feature{height:clamp(390px,38vw,520px)}
+  .category-row .rail .card{flex-basis:clamp(145px,14vw,190px)}
+}
+@media(max-width:899px){
+  .top{height:64px;padding:0 12px;gap:8px}
+  .top .brand{width:138px;height:36px;flex-basis:138px}
+  .top-search{display:none}
+  .mobile-search-btn{display:grid}
+  .drawer{padding-top:0}
+  .dr-head{display:flex}
+  main#app{padding-top:64px}
+  .hero.hero-feature{height:clamp(300px,88vw,410px);min-height:300px;max-height:410px;border-radius:0 0 9px 9px}
+  .hero-feature .hero-shade{
+    background:linear-gradient(90deg,rgba(5,7,12,.55),rgba(5,7,12,.05) 90%),
+    linear-gradient(0deg,rgba(5,7,12,.65),transparent 55%)
+  }
+  .hero-feature .hero-copy{left:18px;right:18px;bottom:34px;max-width:92%}
+  .hero-feature .hero-copy h1{font-size:clamp(27px,7vw,38px)}
+  .hero-feature .hero-copy p{font-size:13px;line-height:1.5}
+  .hero-feature .hero-watch{height:48px;min-height:48px;min-width:145px;font-size:15px;border-radius:7px}
+  .hero-feature .dots{right:16px;bottom:18px}
+  .chips{padding:16px 12px 7px}
+  .chips .chip{min-width:102px;padding:10px 12px}
+  .category-catalog{padding:2px 12px 24px}
+  .category-row{margin:20px 0 25px}
+  .category-row-heading .sec{font-size:18px}
+  .category-row .rail{gap:10px}
+  .category-row .rail .card{flex-basis:clamp(112px,31vw,150px)}
+  .foot{margin-left:0}
+}
+@media(max-width:390px){
+  .top .brand{width:124px;flex-basis:124px}
+  .tr{gap:5px}
+  .profile-pill-name{max-width:52px}
+  .hero.hero-feature{height:320px;min-height:320px}
+}
