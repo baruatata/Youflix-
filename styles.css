@@ -633,3 +633,54 @@ main#app{padding-top:76px}
   .profile-pill-name{max-width:52px}
   .hero.hero-feature{height:320px;min-height:320px}
 }
+
+/* Digiflex-style homepage structure */
+.hero.hero-feature{height:clamp(390px,48vw,570px);min-height:390px;max-height:570px;border-radius:0;background:#090a0e}
+.hero-feature .hero-image{object-fit:cover;object-position:center 28%;filter:saturate(.92)}
+.hero-feature .hero-shade{background:linear-gradient(90deg,rgba(4,5,9,.86),rgba(4,5,9,.42) 48%,rgba(4,5,9,.05)),linear-gradient(0deg,rgba(4,5,9,.72),transparent 58%)}
+.hero-feature .hero-copy{left:clamp(20px,7vw,90px);right:22px;bottom:clamp(42px,6vw,76px);max-width:650px;text-align:left}
+.dig-kicker{display:block;color:#ff4550;font-size:10px;letter-spacing:.2em;margin-bottom:13px}
+.hero-feature .hero-copy h1{font-size:clamp(32px,5vw,62px);line-height:1.05;margin:0 0 12px;text-transform:uppercase}
+.dig-meta{font-size:12px;color:#e0e0e4;margin-bottom:10px}
+.hero-feature .hero-copy p{font-size:15px;line-height:1.6;color:#d4d5da;max-width:500px;margin:0 0 20px}
+.hero-feature .hero-actions{justify-content:flex-start}
+.hero-feature .hero-watch{height:49px;min-height:49px;min-width:155px;border-radius:5px;background:#e50918;font-size:15px}
+.hero-feature .dots{justify-content:flex-end;right:28px;bottom:22px}
+.hero-feature .dots button{width:8px;height:8px;border-radius:50%;background:#ffffff70}
+.hero-feature .dots button.on{width:26px;border-radius:5px;background:#e50918}
+.dig-watch{background:#f5f5f6;color:#17191f;padding:54px clamp(14px,5vw,70px) 48px}
+.dig-heading{text-align:center;max-width:680px;margin:0 auto 27px}
+.dig-heading small,.dig-benefit-copy>small{color:#e50918;font-size:10px;letter-spacing:.2em}
+.dig-heading h2,.dig-benefit-copy h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:8px 0}
+.dig-heading p{font-size:14px;color:#747984}
+.dig-watch .rail{max-width:1120px;margin:auto;justify-content:center;gap:17px}
+.dig-watch .rail .card{flex:0 0 clamp(130px,17vw,200px);border-radius:3px;background:#fff;box-shadow:0 7px 22px #0002}
+.dig-watch .rail .card-info{padding:9px 10px 12px}
+.dig-watch .rail .card-info strong{font-size:13px;color:#20232a}
+.dig-watch .rail .card-info small{color:#7c818b}
+.dig-benefits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,6vw,80px);align-items:center;background:#fff;color:#191b20;padding:55px clamp(18px,8vw,105px) 65px}
+.dig-devices{min-height:280px;position:relative;display:flex;align-items:center;justify-content:center}
+.dig-tv{width:min(100%,480px);height:245px;border:9px solid #282d38;border-radius:10px;background:linear-gradient(120deg,#171b25,#3b1018 60%,#141821);box-shadow:0 18px 40px #0003;color:#fff;padding:25px;display:flex;flex-direction:column;justify-content:center}
+.dig-tv b{font-size:11px;color:#ff4b55;letter-spacing:.2em}.dig-tv strong{font-size:clamp(20px,3vw,30px);line-height:1.08;margin-top:12px}.dig-tv div{height:35px;margin-top:15px;background:linear-gradient(90deg,#303744,#151923);border-radius:3px}
+.dig-mobile{position:absolute;right:1%;bottom:0;width:100px;height:180px;border:7px solid #292e39;border-radius:18px;background:#111722;padding:13px 8px;color:#ff4b55;box-shadow:0 12px 28px #0004;display:flex;flex-direction:column;gap:12px}
+.dig-mobile b{font-size:10px}.dig-mobile i{height:27px;background:#303744;border-radius:3px}
+.dig-benefit-copy{max-width:470px}.dig-benefit-copy h2{margin:9px 0 22px}
+.dig-benefit-copy article{display:flex;gap:14px;margin:17px 0;align-items:flex-start}
+.dig-benefit-copy article>span{flex:0 0 36px;height:36px;border:1px solid #e2e3e7;border-radius:50%;display:grid;place-items:center;color:#e50918}
+.dig-benefit-copy article b{font-size:14px}.dig-benefit-copy article p{font-size:13px;color:#777c85;line-height:1.5;margin-top:4px}
+.dig-benefit-copy button,.dig-more{margin-top:10px;background:#e50918;color:white;border:0;border-radius:4px;padding:12px 21px;font-size:13px}
+.dig-movies{background:#0d0e12;color:#fff;padding:55px clamp(14px,5vw,70px) 48px}
+.dig-heading.dark p{color:#a8acb4}.dig-movies .rail{max-width:1120px;margin:auto;gap:14px}
+.dig-movies .rail .card{flex:0 0 clamp(125px,15vw,180px);border-radius:3px;background:#181a21;border:1px solid #ffffff12}
+.dig-movies .rail .card-info{padding:8px 9px 11px}.dig-movies .rail .card-info strong{font-size:12px}
+.dig-more{display:block;margin:25px auto 0}
+.dig-plans{background:#f5f5f6;color:#181a20;padding:55px 16px 60px}
+.dig-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:680px;margin:auto}
+.dig-plan-grid article{display:flex;flex-direction:column;align-items:center;gap:9px;padding:26px 16px 22px;background:#fff;border:1px solid #e1e2e6;box-shadow:0 8px 25px #0000000c}
+.dig-plan-grid article.featured{border-top:4px solid #e50918;padding-top:23px}
+.dig-plan-grid article small{color:#e50918;letter-spacing:.2em;font-size:11px}.dig-plan-grid article strong{font-size:clamp(25px,4vw,34px)}.dig-plan-grid article span{font-size:13px;color:#747984}
+.dig-plan-grid article button{width:100%;margin-top:10px;background:#e50918;color:#fff;border:0;border-radius:4px;padding:12px;font-size:13px}
+.dig-plan-note{text-align:center;color:#777c85;font-size:12px;margin-top:17px}
+.category-catalog{background:#0b0b0e;padding:28px clamp(14px,3vw,36px)}
+@media(max-width:760px){.hero.hero-feature{height:420px;min-height:420px;max-height:420px}.hero-feature .hero-copy{left:18px;right:18px;bottom:45px}.hero-feature .hero-copy h1{font-size:clamp(29px,8vw,42px)}.hero-feature .hero-copy p{font-size:13px}.dig-watch{padding:39px 13px}.dig-watch .rail{justify-content:flex-start;gap:11px}.dig-watch .rail .card{flex-basis:140px}.dig-benefits{grid-template-columns:1fr;gap:22px;padding:38px 18px 44px}.dig-devices{min-height:220px}.dig-tv{height:195px;padding:17px}.dig-mobile{width:83px;height:150px;right:0}.dig-mobile i{height:21px}.dig-movies{padding:40px 13px}.dig-movies .rail{gap:10px}.dig-movies .rail .card{flex-basis:132px}.dig-plans{padding:40px 13px}.dig-plan-grid{gap:10px}.dig-plan-grid article{padding:21px 10px 17px}}
+@media(max-width:350px){.dig-plan-grid{grid-template-columns:1fr}}
