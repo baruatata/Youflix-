@@ -1,49 +1,9 @@
-import Hero from "./Hero.jsx";
-import Chips from "./Chips.jsx";
-import { Grid, Rail } from "./VideoCard.jsx";
-import { useStore } from "./store.jsx";
-import { canonicalGenre, filterVideos } from "./utils.js";
-
-const GROUPS = [
-  ["Tamthilia", "drama"],
-  ["Filamu", "movie"],
-  ["Mawaidha", "mawaidha"],
-  ["Vichekesho", "comedy"],
-  ["Documentary", "documentary"],
-];
-
-export default function Home({ filt, setFilt, onOpen }) {
-  const { t, videos } = useStore();
-  const visibleVideos = filterVideos(videos, filt);
-  const titles = { all: "Video zote", drama: t("c_drama"), movie: t("c_movie"), mawaidha: t("c_story"), comedy: t("c_comedy"), documentary: "Documentary" };
-  const grouped = GROUPS.map(([title, key]) => ({
-    title,
-    items: videos.filter((video) => canonicalGenre(video.genre) === title),
-  })).filter((group) => group.items.length);
-
-  return <>
-    <Hero onOpen={onOpen} />
-    <Chips filt={filt} setFilt={setFilt} />
-    {filt === "all" ? (
-      <section className="catalog category-catalog">
-        {grouped.length ? grouped.map((group) => (
-          <section className="category-row" key={group.title}>
-            <div className="category-row-heading">
-              <h2 className="sec">{group.title}</h2>
-              <button type="button" className="category-see-all" onClick={() => setFilt(GROUPS.find((x) => x[0] === group.title)?.[1] || "all")}>Tazama zote</button>
-            </div>
-            <Rail title="" items={group.items} onOpen={onOpen} />
-          </section>
-        )) : <p className="empty">{t(videos.length ? "nogroup" : "nocat")}</p>}
-      </section>
-    ) : (
-      <section className="catalog">
-        <div className="catalog-heading">
-          <h2 className="sec">{titles[filt] || "Video zote"}</h2>
-          <span className="catalog-count">{visibleVideos.length} video</span>
-        </div>
-        <Grid items={visibleVideos} emptyMsg={t(videos.length ? "nogroup" : "nocat")} onOpen={onOpen} />
-      </section>
-    )}
-  </>;
-}
+import Hero from "./Hero.jsx";import Chips from "./Chips.jsx";import {Grid,Rail} from "./VideoCard.jsx";import {useStore} from "./store.jsx";import {canonicalGenre,filterVideos} from "./utils.js";
+const GROUPS=[["Tamthilia","drama"],["Filamu","movie"],["Mawaidha","mawaidha"],["Vichekesho","comedy"],["Documentary","documentary"]];
+export default function Home({filt,setFilt,onOpen}){const {t,videos}=useStore();const visible=filterVideos(videos,filt);const titles={all:"Video zote",drama:t("c_drama"),movie:t("c_movie"),mawaidha:t("c_story"),comedy:t("c_comedy"),documentary:"Documentary"};const grouped=GROUPS.map(([title,key])=>({title,key,items:videos.filter(v=>canonicalGenre(v.genre)===title)})).filter(g=>g.items.length);const shows=videos.filter(v=>canonicalGenre(v.genre)==="Tamthilia"||v.type==="series");const movies=videos.filter(v=>canonicalGenre(v.genre)==="Filamu"||v.type==="movie");const join=()=>location.hash="#join";return <><Hero onOpen={onOpen}/><Chips filt={filt} setFilt={setFilt}/>{filt==="all"?<>
+<section className="dig-watch"><header className="dig-heading"><small>YOUFLIX • ONLINE STREAMING</small><h2>Tazama Tamthilia Mtandaoni</h2><p>Hadithi na vipindi vinavyokupa burudani kila siku.</p></header>{shows.length?<Rail title="" items={shows.slice(0,4)} onOpen={onOpen}/>:<p className="empty">Tamthilia zitaonekana hapa zikichapishwa.</p>}</section>
+<section className="dig-benefits"><div className="dig-devices" aria-hidden="true"><div className="dig-tv"><b>YOUFLIX</b><strong>BURUDANI<br/>BILA KIKOMO</strong><div/></div><div className="dig-mobile"><b>YOUFLIX</b><i/><i/><i/></div></div><div className="dig-benefit-copy"><small>BURUDANI POPOTE</small><h2>Furahia burudani kwa urahisi</h2><article><span>▣</span><div><b>Tazama kwenye simu yako</b><p>Fungua Youflix kupitia simu na ufurahie maudhui yako.</p></div></article><article><span>▶</span><div><b>Maudhui ya aina mbalimbali</b><p>Filamu, tamthilia, mawaidha na vichekesho sehemu moja.</p></div></article><article><span>♡</span><div><b>Jukwaa la vipaji vya Tanzania</b><p>Wataarishaji wa maudhui wanapata nafasi ya kuonyesha kazi zao.</p></div></article><button onClick={join}>Jiunge na Youflix</button></div></section>
+<section className="dig-movies"><header className="dig-heading dark"><small>CHAGUO LA YOUFLIX</small><h2>Filamu kwa ajili yako</h2><p>Chagua unachopenda na uanze kutazama.</p></header>{movies.length?<Rail title="" items={movies.slice(0,10)} onOpen={onOpen}/>:<p className="empty">Filamu zitaonekana hapa zikichapishwa.</p>}<button className="dig-more" onClick={()=>{setFilt("movie");window.scrollTo(0,0)}}>Tazama filamu zote</button></section>
+<section className="dig-plans"><header className="dig-heading"><small>JIUNGE LEO</small><h2>Vifurushi vya Youflix</h2><p>Chagua kifurushi kinachokufaa.</p></header><div className="dig-plan-grid"><article><small>WIKI</small><strong>TSh 2,000</strong><span>Siku 7</span><button onClick={join}>Chagua kifurushi</button></article><article className="featured"><small>MWEZI</small><strong>TSh 7,000</strong><span>Siku 30</span><button onClick={join}>Chagua kifurushi</button></article></div><p className="dig-plan-note">Kifurushi huanza baada ya malipo kuthibitishwa na Admin.</p></section>
+<section className="catalog category-catalog">{grouped.map(g=><section className="category-row" key={g.title}><div className="category-row-heading"><h2 className="sec">{g.title}</h2><button className="category-see-all" onClick={()=>setFilt(g.key)}>Tazama zote</button></div><Rail title="" items={g.items} onOpen={onOpen}/></section>)}{!videos.length&&<p className="empty">{t("nocat")}</p>}</section>
+</>:<section className="catalog"><div className="catalog-heading"><h2 className="sec">{titles[filt]||"Video zote"}</h2><span className="catalog-count">{visible.length} video</span></div><Grid items={visible} emptyMsg={t(videos.length?"nogroup":"nocat")} onOpen={onOpen}/></section>}</>}
