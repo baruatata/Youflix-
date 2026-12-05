@@ -8,6 +8,7 @@ export function Card({ video, onOpen, showMeta = true }) {
     <div className="card" role="button" tabIndex={0} onClick={() => onOpen(video.id)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(video.id); } }}>
       <div className="poster" style={posterStyle(video, state.saver)} aria-label={video.title}>
+        <span className="poster-play" aria-hidden="true"><i /></span>
         {video.featured && <span className="badge">FEATURED</span>}
       </div>
     </div>
