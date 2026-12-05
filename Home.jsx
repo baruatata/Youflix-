@@ -26,10 +26,6 @@ export default function Home({ filt, setFilt, onOpen }) {
     <Chips filt={filt} setFilt={setFilt} />
     {filt === "all" ? (
       <section className="catalog category-catalog">
-        <div className="catalog-heading">
-          <h2 className="sec">Video kwa makundi</h2>
-          <span className="catalog-count">{videos.length} video</span>
-        </div>
         {grouped.length ? grouped.map((group) => (
           <section className="category-row" key={group.title}>
             <div className="category-row-heading">
