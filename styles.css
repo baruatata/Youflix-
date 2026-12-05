@@ -459,3 +459,32 @@ main#app{max-width:none;margin-left:270px;padding:84px 28px 20px}
 /* Majalada ya video yahifadhi uwiano wake wa picha ya poster; yasikatwe kwenye Home Screen. */
 .grid .poster{aspect-ratio:2/3;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#111}
 @media(max-width:899px){.grid .poster{aspect-ratio:2/3;background-size:contain}}
+
+/* YOUFLIX — makundi ya video na akaunti ya mteja */
+.category-catalog{padding-bottom:28px}
+.category-row{margin:22px 0 26px}
+.category-row-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.category-row-heading .sec{margin:0;font-size:19px}
+.category-see-all{border:1px solid #3a3034;background:#21191d;color:#ff6570;border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
+.category-row .rail{padding:0 0 8px;gap:13px}
+.category-row .rail .card{flex:0 0 clamp(112px,29vw,158px);overflow:hidden;border-radius:13px;background:var(--card);border:1px solid #2a2a34}
+.category-row .rail .poster{width:100%;aspect-ratio:2/3;background-size:cover;background-position:center}
+.category-row .rail .card-info{padding:9px}
+.category-row .rail .card-info strong{font-size:12px}
+.profile-settings{max-width:620px}
+.profile-card{padding:18px;border:1px solid #30303a;border-radius:18px;background:linear-gradient(145deg,#21171b,#15151a 68%);box-shadow:0 14px 35px #0005;display:grid;gap:13px}
+.profile-identity{display:flex;align-items:center;gap:15px}
+.profile-avatar{width:76px;height:76px;flex:0 0 76px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e50914,#7e1018);border:3px solid #ffffff20;color:#fff;font-size:29px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-details{display:grid;gap:4px;min-width:0}
+.profile-details strong{font-size:18px;overflow-wrap:anywhere}
+.profile-details small{color:#b9b9c2;font-size:13px}
+.profile-status{font-size:11px;color:#ff7780;letter-spacing:.04em}
+.profile-file-input{display:none}
+.profile-photo-btn{width:100%;padding:12px 16px}
+.profile-help{margin:0!important}
+.profile-card>.btn.ghost{background:#ffffff10;border:1px solid #ffffff20}
+@media(min-width:900px){
+ .category-row .rail .card{flex-basis:170px}
+ .category-row-heading .sec{font-size:22px}
+}
