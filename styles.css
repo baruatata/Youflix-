@@ -711,3 +711,11 @@ main#app{padding-top:76px}
 .hero.hero-feature{background:transparent!important}
 .hero-feature .hero-shade{background:transparent!important;opacity:0!important}
 .hero-feature .slide.promo::after{background:transparent!important}
+
+
+/* UX: safu za video zinatembezwa kwa mkono bila kujisogeza zenyewe. */
+.rail{scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.rail>.card{scroll-snap-align:start}
+.rail:focus-visible{outline:2px solid #e50918;outline-offset:4px;border-radius:8px}
+.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}.card:active .poster-play{transform:translate(-50%,-50%)}}
