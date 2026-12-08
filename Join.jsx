@@ -76,7 +76,7 @@ export default function Join({ onLogin, mode = "join" }) {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
       setPaymentStatus(data?.status || "processing");
-      notify(data?.message || "Ombi la PIN limetumwa kwenye simu yako.");
+      notify(data?.message || "Ombi la malipo ya Sandbox linashughulikiwa. Hakuna PIN inayotumwa kwenye simu halisi.");
     } catch (err) {
       const message = err?.message || "Imeshindikana kuanzisha malipo. Jaribu tena.";
       setPaymentError(message);
@@ -97,7 +97,7 @@ export default function Join({ onLogin, mode = "join" }) {
       setPaymentStatus(data?.status || "processing");
       if (data?.status === "completed") notify("Malipo yamepokelewa. Subiri Admin aidhinishe kifurushi.");
       else if (data?.status === "failed" || data?.status === "expired") notify("Malipo hayajakamilika. Unaweza kujaribu tena.");
-      else notify("Malipo bado yanashughulikiwa. Angalia simu yako kwa ombi la PIN.");
+      else notify("Malipo ya Sandbox bado yanashughulikiwa. Hakuna PIN inayotumwa kwenye simu halisi.");
     } catch (err) {
       const message = err?.message || "Imeshindikana kuangalia malipo.";
       setPaymentError(message);
