@@ -81,8 +81,11 @@ export default function Admin({ onClose }) {
 
   const approveRequest = async (r) => {
     if (!r.submitted_by) return notify("Ombi hili halijaunganishwa na akaunti ya mteja.");
-    if (r.payment_status === "paid" || r.status === "approved") return notify("Ombi hili tayari limeidhinishwa.");
-    if (!window.confirm("Thibitisha kuwa umepokea malipo ya " + (r.price_tzs || 0) + " TSh kutoka kwa " + r.full_name + "?")) return;
+    if (r.status === "approved") return notify("Ombi hili tayari limeidhinishwa.");
+    const confirmText = r.payment_status === "paid"
+      ? "LYNX imethibitisha malipo ya " + (r.price_tzs || 0) + " TSh kutoka kwa " + r.full_name + ". Unataka kuidhinisha na kuwasha kifurushi?"
+      : "Thibitisha kuwa umepokea malipo ya " + (r.price_tzs || 0) + " TSh kutoka kwa " + r.full_name + "? Kisha kifurushi kitawashwa.";
+    if (!window.confirm(confirmText)) return;
     try {
       const { data, error } = await supabase.rpc("admin_approve_subscription_request", {
         p_request_id: r.id,
@@ -503,12 +506,12 @@ export default function Admin({ onClose }) {
         <div className="ad-row" key={r.id}>
           <span className="th" aria-hidden="true">🎟️</span>
           <span className="info">
-            <b>{r.full_name} · {r.plan}</b>\n            {r.admin_notes === "CHANGE_PLAN_REQUEST" && <small>Ombi la kubadilisha kifurushi</small>}
+            <b>{r.full_name} · {r.plan}</b>\n            {String(r.admin_notes || "").startsWith("CHANGE_PLAN_REQUEST") && <small>Ombi la kubadilisha kifurushi</small>}
             <small>{r.phone} · TSh {Number(r.price_tzs || 0).toLocaleString("en-US")}</small>
             <small>{r.payment_status === "paid" ? "Malipo yamethibitishwa" : "Malipo hayajathibitishwa"} · {r.status}</small>
           </span>
-          {r.status === "pending" && r.payment_status !== "paid" &&
-            <button className="btn" type="button" onClick={() => approveRequest(r)}>Thibitisha malipo</button>}
+          {r.status === "pending" &&
+            <button className="btn" type="button" onClick={() => approveRequest(r)}>{r.payment_status === "paid" ? "Idhinisha kifurushi" : "Thibitisha malipo"}</button>}
         </div>
       ))}
     </>
