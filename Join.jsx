@@ -96,6 +96,7 @@ export default function Join({ onLogin, mode = "join" }) {
       if (data?.error) throw new Error(data.error);
       setPaymentStatus(data?.status || "processing");
       if (data?.status === "completed") notify("Malipo yamepokelewa. Subiri Admin aidhinishe kifurushi.");
+      else if (data?.status === "unpaid") notify(data?.message || "Hakuna muamala ulioanzishwa bado. Bonyeza Anzisha malipo sasa.");
       else if (data?.status === "failed" || data?.status === "expired") notify("Malipo hayajakamilika. Unaweza kujaribu tena.");
       else notify("Malipo ya Sandbox bado yanashughulikiwa. Hakuna PIN inayotumwa kwenye simu halisi.");
     } catch (err) {
@@ -165,7 +166,7 @@ export default function Join({ onLogin, mode = "join" }) {
             : <p className="help">Sandbox haiunganishi na simu halisi wala kutuma PIN. Inatumia namba ya majaribio kuiga matokeo ya malipo; hakuna fedha halisi zinazokatwa.</p>}
           {paymentError && <p className="help" style={{ color: "#ff6b75" }}>{paymentError}</p>}
           {paymentStatus === "completed" ? null : paymentStatus === "failed" || paymentStatus === "expired" || paymentError
-            ? <button className="btn" type="button" disabled={paymentBusy} onClick={() => startPayment(pendingRequest?.id)}>{paymentBusy ? "Inatuma..." : "Jaribu malipo tena"}</button>
+            ? <button className="btn" type="button" disabled={paymentBusy} onClick={() => startPayment(pendingRequest?.id)}>{paymentBusy ? "Inatuma..." : paymentStatus === "unpaid" ? "Anzisha malipo sasa" : "Jaribu malipo tena"}</button>
             : <button className="btn" type="button" disabled={paymentBusy} onClick={checkPayment}>{paymentBusy ? "Inaangalia..." : "Angalia hali ya malipo"}</button>}
           <p className="help">Msaada: WhatsApp +255717001506.</p>
         </div>      ) : (
