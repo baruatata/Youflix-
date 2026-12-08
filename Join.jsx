@@ -122,13 +122,8 @@ export default function Join({ onLogin, mode = "join" }) {
         credit_applied_tzs: creditToUse, admin_notes: isChangeMode ? "CHANGE_PLAN_REQUEST" : null };
       setPendingRequest(savedRequest);
       setSent(true);
-      if (amountDue === 0) {
-        setPaymentStatus("completed");
-        notify("Ombi limepokelewa. Salio lako linatosha; subiri Admin aidhinishe.");
-      } else {
-        notify("Ombi limehifadhiwa. Tunaandaa malipo ya simu...");
-        await startPayment(requestId);
-      }
+      if (amountDue > 0) notify("Ombi limehifadhiwa. Tunaandaa malipo ya simu...");
+      await startPayment(requestId);
     } catch (err) {
       notify(err?.message || "Imeshindikana kutuma ombi. Jaribu tena.");
     } finally { setBusy(false); }
