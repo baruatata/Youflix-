@@ -161,11 +161,11 @@ export default function Join({ onLogin, mode = "join" }) {
         </div>
       ) : sent ? (
         <div className="toggle" style={{ marginTop: 16, display: "block" }}>
-          <strong>{paymentStatus === "completed" ? "Malipo yamepokelewa." : paymentStatus === "failed" || paymentStatus === "expired" ? "Malipo hayajakamilika." : "Ombi la malipo limetumwa."}</strong>
+          <strong>{paymentStatus === "completed" ? "Malipo yamepokelewa." : paymentStatus === "failed" || paymentStatus === "expired" ? "Malipo hayajakamilika." : paymentStatus === "unpaid" ? "Tayari kuanzisha malipo." : "Ombi la malipo limetumwa."}</strong>
           <p className="help">Kifurushi: <b>{pendingRequest?.plan || selected.id}</b> · Kiasi: <b>{money(displayedDue)}</b></p>
           {displayedCredit > 0 && <p className="help">Youflix Credit iliyotumika: {money(displayedCredit)}</p>}
           {paymentStatus === "completed" ? <p className="help">LYNX imethibitisha malipo. Kifurushi kitaanza baada ya Admin kuidhinisha ombi lako.</p>
-            : paymentStatus === "failed" || paymentStatus === "expired" ? <p className="help">Malipo hayakukamilika. Hakikisha namba na mtandao ni sahihi, kisha jaribu tena.</p>
+            : paymentStatus === "failed" || paymentStatus === "expired" || paymentStatus === "unpaid" ? <p className="help">Malipo hayajakamilika au hayajaanzishwa. Hakikisha namba na mtandao ni sahihi, kisha jaribu tena.</p>
             : <p className="help">Angalia simu yako kwa ombi la malipo na weka PIN yako. Sandbox haitoi fedha halisi.</p>}
           {paymentError && <p className="help" style={{ color: "#ff6b75" }}>{paymentError}</p>}
           {paymentStatus === "completed" ? null : paymentStatus === "failed" || paymentStatus === "expired" || paymentError
