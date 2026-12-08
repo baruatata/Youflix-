@@ -69,7 +69,7 @@ export default function Join({ onLogin, mode = "join" }) {
     setPaymentBusy(true);
     setPaymentError("");
     try {
-      const { data, error } = await supabase.functions.invoke("lynx-payments", {
+      const { data, error } = await supabase.functions.invoke("lynx-payments-preview", {
         body: { action: "create_payment", request_id: requestId, payment_method: paymentMethod },
       });
       if (error) throw error;
@@ -88,7 +88,7 @@ export default function Join({ onLogin, mode = "join" }) {
     setPaymentBusy(true);
     setPaymentError("");
     try {
-      const { data, error } = await supabase.functions.invoke("lynx-payments", {
+      const { data, error } = await supabase.functions.invoke("lynx-payments-preview", {
         body: { action: "check_payment", request_id: pendingRequest.id },
       });
       if (error) throw error;
