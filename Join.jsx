@@ -19,6 +19,7 @@ export default function Join({ onLogin, mode = "join" }) {
   const [pendingRequest, setPendingRequest] = useState(null);
   const [loadingPending, setLoadingPending] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("tigopesa");
+  const [sandboxPhone, setSandboxPhone] = useState("255754123456");
   const [paymentStatus, setPaymentStatus] = useState("");
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [paymentError, setPaymentError] = useState("");
@@ -70,7 +71,7 @@ export default function Join({ onLogin, mode = "join" }) {
     setPaymentError("");
     try {
       const { data, error } = await supabase.functions.invoke("lynx-payments-preview", {
-        body: { action: "create_payment", request_id: requestId, payment_method: paymentMethod },
+        body: { action: "create_payment", request_id: requestId, payment_method: paymentMethod, sandbox_phone: sandboxPhone },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
@@ -161,7 +162,7 @@ export default function Join({ onLogin, mode = "join" }) {
           {displayedCredit > 0 && <p className="help">Youflix Credit iliyotumika: {money(displayedCredit)}</p>}
           {paymentStatus === "completed" ? <p className="help">LYNX imethibitisha malipo. Kifurushi kitaanza baada ya Admin kuidhinisha ombi lako.</p>
             : paymentStatus === "failed" || paymentStatus === "expired" || paymentStatus === "unpaid" ? <p className="help">Malipo hayajakamilika au hayajaanzishwa. Hakikisha namba na mtandao ni sahihi, kisha jaribu tena.</p>
-            : <p className="help">Angalia simu yako kwa ombi la malipo na weka PIN yako. Sandbox haitoi fedha halisi.</p>}
+            : <p className="help">Sandbox haiunganishi na simu halisi wala kutuma PIN. Inatumia namba ya majaribio kuiga matokeo ya malipo; hakuna fedha halisi zinazokatwa.</p>}
           {paymentError && <p className="help" style={{ color: "#ff6b75" }}>{paymentError}</p>}
           {paymentStatus === "completed" ? null : paymentStatus === "failed" || paymentStatus === "expired" || paymentError
             ? <button className="btn" type="button" disabled={paymentBusy} onClick={() => startPayment(pendingRequest?.id)}>{paymentBusy ? "Inatuma..." : "Jaribu malipo tena"}</button>
@@ -175,6 +176,11 @@ export default function Join({ onLogin, mode = "join" }) {
               <small>Hadi {new Date(current.ends_at).toLocaleDateString("sw-TZ")}</small>
             </div>
           )}
+          <label className="help" style={{ display: "grid", gap: 8, marginTop: 16 }}>
+            Namba ya simu ya majaribio (Sandbox)
+            <input type="tel" inputMode="numeric" value={sandboxPhone} onChange={(e) => setSandboxPhone(e.target.value)} placeholder="255754123456" style={{ width: "100%", padding: 12, borderRadius: 10, background: "#151515", color: "#fff", border: "1px solid #555" }} />
+            <small>Kwa jaribio lililofanikiwa, tumia namba inayoishia tarakimu yoyote isipokuwa 0000–0003. Namba inayoishia 0004 huchelewa takriban sekunde 30.</small>
+          </label>
           <label className="help" style={{ display: "grid", gap: 8, marginTop: 16 }}>
             Mtandao wa simu wa kulipia
             <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}
@@ -206,7 +212,7 @@ export default function Join({ onLogin, mode = "join" }) {
           </div>
           <p className="help">{hasActivePlan
             ? "Ombi lako litahitaji idhini ya Admin kabla ya kifurushi kubadilika."
-            : "Malipo yataanzishwa kwa ombi la PIN kwenye simu yako kupitia LYNX Pay Sandbox. Hakuna fedha halisi zitakazokatwa."}</p>
+            : "Hii ni Sandbox: hakuna PIN itakayotumwa kwenye simu halisi. Tumia namba ya majaribio iliyo hapa chini; hakuna fedha halisi zitakazokatwa."}</p>
           <button className="btn" type="button" disabled={busy || loadingPending} onClick={request}>
             {busy ? "Inatuma ombi..." : hasActivePlan ? "Omba Kubadilishiwa Kifurushi" : "Omba Kifurushi"}
           </button>
