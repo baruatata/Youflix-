@@ -18,6 +18,10 @@ export default function Join({ onLogin, mode = "join" }) {
   const [sent, setSent] = useState(false);
   const [pendingRequest, setPendingRequest] = useState(null);
   const [loadingPending, setLoadingPending] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("tigopesa");
+  const [paymentStatus, setPaymentStatus] = useState("");
+  const [paymentBusy, setPaymentBusy] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [creditBalance, setCreditBalance] = useState(0);
   const selected = PLANS.find((p) => p.id === plan) || PLANS[0];
   const creditToUse = Math.min(Math.max(0, creditBalance), selected.price);
@@ -41,7 +45,7 @@ export default function Join({ onLogin, mode = "join" }) {
       setLoadingPending(true);
       try {
         const { data, error } = await supabase.from("subscription_requests")
-          .select("id,plan,price_tzs,credit_applied_tzs,admin_notes")
+          .select("id,plan,price_tzs,credit_applied_tzs,admin_notes,payment_status")
           .eq("submitted_by", me.id).eq("status", "pending")
           .order("created_at", { ascending: false }).limit(20);
         if (error) throw error;
@@ -50,6 +54,7 @@ export default function Join({ onLogin, mode = "join" }) {
           setPendingRequest(matching);
           setPlan(matching.plan || "Siku");
           setSent(true);
+          setPaymentStatus(matching.payment_status === "paid" ? "completed" : (matching.admin_notes?.includes("LYNX_PAYMENT_ID=") ? "processing" : "unpaid"));
         }
       } catch (err) {
         if (alive) notify(err?.message || "Imeshindikana kupata ombi lako linalosubiri.");
@@ -58,6 +63,46 @@ export default function Join({ onLogin, mode = "join" }) {
     loadPending();
     return () => { alive = false; };
   }, [me?.id]);
+
+  const startPayment = async (requestId) => {
+    if (!supabase || !requestId || paymentBusy) return;
+    setPaymentBusy(true);
+    setPaymentError("");
+    try {
+      const { data, error } = await supabase.functions.invoke("lynx-payments", {
+        body: { action: "create_payment", request_id: requestId, payment_method: paymentMethod },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setPaymentStatus(data?.status || "processing");
+      notify(data?.message || "Ombi la PIN limetumwa kwenye simu yako.");
+    } catch (err) {
+      const message = err?.message || "Imeshindikana kuanzisha malipo. Jaribu tena.";
+      setPaymentError(message);
+      notify(message);
+    } finally { setPaymentBusy(false); }
+  };
+
+  const checkPayment = async () => {
+    if (!supabase || !pendingRequest?.id || paymentBusy) return;
+    setPaymentBusy(true);
+    setPaymentError("");
+    try {
+      const { data, error } = await supabase.functions.invoke("lynx-payments", {
+        body: { action: "check_payment", request_id: pendingRequest.id },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setPaymentStatus(data?.status || "processing");
+      if (data?.status === "completed") notify("Malipo yamepokelewa. Subiri Admin aidhinishe kifurushi.");
+      else if (data?.status === "failed" || data?.status === "expired") notify("Malipo hayajakamilika. Unaweza kujaribu tena.");
+      else notify("Malipo bado yanashughulikiwa. Angalia simu yako kwa ombi la PIN.");
+    } catch (err) {
+      const message = err?.message || "Imeshindikana kuangalia malipo.";
+      setPaymentError(message);
+      notify(message);
+    } finally { setPaymentBusy(false); }
+  };
 
   const request = async () => {
     if (!me) return onLogin();
@@ -68,32 +113,25 @@ export default function Join({ onLogin, mode = "join" }) {
     setBusy(true);
     try {
       const { data: requestId, error } = await supabase.rpc("submit_subscription_request", {
-        p_plan: selected.id,
-        p_price_tzs: amountDue,
-        p_credit_applied_tzs: creditToUse,
-        p_full_name: me.name || "Mteja",
-        p_phone: me.contact || "",
-        p_is_change: isChangeMode,
+        p_plan: selected.id, p_price_tzs: amountDue, p_credit_applied_tzs: creditToUse,
+        p_full_name: me.name || "Mteja", p_phone: me.contact || "", p_is_change: isChangeMode,
       });
       if (error) throw error;
       if (!requestId) throw new Error("Ombi halikuhifadhiwa. Tafadhali jaribu tena.");
-      const savedRequest = {
-        id: requestId,
-        plan: selected.id,
-        price_tzs: amountDue,
-        credit_applied_tzs: creditToUse,
-        admin_notes: isChangeMode ? "CHANGE_PLAN_REQUEST" : null,
-      };
+      const savedRequest = { id: requestId, plan: selected.id, price_tzs: amountDue,
+        credit_applied_tzs: creditToUse, admin_notes: isChangeMode ? "CHANGE_PLAN_REQUEST" : null };
       setPendingRequest(savedRequest);
       setSent(true);
-      notify(isChangeMode
-        ? "Ombi la kubadilisha kifurushi limetumwa kwa Admin."
-        : "Ombi la kifurushi limetumwa.");
+      if (amountDue === 0) {
+        setPaymentStatus("completed");
+        notify("Ombi limepokelewa. Salio lako linatosha; subiri Admin aidhinishe.");
+      } else {
+        notify("Ombi limehifadhiwa. Tunaandaa malipo ya simu...");
+        await startPayment(requestId);
+      }
     } catch (err) {
       notify(err?.message || "Imeshindikana kutuma ombi. Jaribu tena.");
-    } finally {
-      setBusy(false);
-    }
+    } finally { setBusy(false); }
   };
 
   return (
@@ -123,32 +161,18 @@ export default function Join({ onLogin, mode = "join" }) {
         </div>
       ) : sent ? (
         <div className="toggle" style={{ marginTop: 16, display: "block" }}>
-          <strong>Ombi limepokelewa.</strong>
-          <p className="help">{hasActivePlan
-            ? "Ombi lako la kubadilisha kifurushi limepokelewa. Lipa kifurushi kipya kisha tuma taarifa za malipo WhatsApp. Kifurushi chako cha sasa kitaendelea mpaka Admin athibitishe malipo na kuidhinisha mabadiliko."
-            : "Admin atathibitisha malipo kabla kifurushi chako hakijaanza."}</p>
-          <div style={{ marginTop: 18, padding: 16, border: "1px solid #ffffff30", borderRadius: 12, background: "#151515", color: "#fff" }}>
-            <h3 style={{ marginTop: 0 }}>YOUFLIX – MAELEKEZO YA MALIPO</h3>
-            <p>Asante {hasActivePlan ? "kwa kuomba kubadilisha kifurushi cha Youflix." : "kwa kujiunga na Youflix."}</p>
-            <p>Tafadhali lipia kifurushi ulichochagua kupitia:</p>
-            <p>Mtandao: <b>Mixx by Yas</b></p>
-            <p>Namba: <b style={{ fontSize: 20, color: "#ff5963" }}>0717001506</b></p>
-            <p>Jina: <b>JUMAA SAIDI</b></p>
-            <p>Kifurushi: <b>{selected.id}</b> · Bei: <b>{money(selected.price)}</b></p>
-            {displayedCredit > 0 && <p>Youflix Credit: <b>{money(displayedCredit)}</b></p>}
-            <p>Kiasi cha kulipa: <b>{money(displayedDue)}</b></p>
-            <p>{hasActivePlan
-              ? "Baada ya kufanya malipo, tuma taarifa zake WhatsApp. Admin akithibitisha malipo na kuidhinisha ombi, kifurushi kipya kitaanza. Kifurushi chako cha sasa kitaendelea hadi hapo."
-              : "Baada ya kufanya malipo, subiri Admin athibitishe kupokea malipo yako. Kifurushi kitaanza baada ya kuthibitishwa."}</p>
-            <a href={`https://wa.me/255717001506?text=${encodeURIComponent("YOUFLIX – TAARIFA ZA MALIPO\\nOmbi: " + (hasActivePlan ? "Kubadilisha kifurushi" : "Kujiunga") + "\\nKifurushi: " + selected.id + "\\nBei: " + money(selected.price) + "\\nYouflix Credit: " + money(displayedCredit) + "\\nKiasi cha kulipa: " + money(displayedDue) + "\\nNimetuma malipo kupitia Mixx by Yas kwenda 0717001506. Tafadhali thibitisheni malipo yangu.")}`}
-              target="_blank" rel="noopener noreferrer"
-              style={{ display: "block", textAlign: "center", textDecoration: "none", background: "#20c767", color: "#071b10", fontWeight: 800, padding: "14px 16px", borderRadius: 10, marginTop: 16 }}>
-              TUMA TAARIFA WHATSAPP
-            </a>
-          </div>
-          <p className="help">Huduma kwa wateja: WhatsApp +255717001506.</p>
-        </div>
-      ) : (
+          <strong>{paymentStatus === "completed" ? "Malipo yamepokelewa." : paymentStatus === "failed" || paymentStatus === "expired" ? "Malipo hayajakamilika." : "Ombi la malipo limetumwa."}</strong>
+          <p className="help">Kifurushi: <b>{pendingRequest?.plan || selected.id}</b> · Kiasi: <b>{money(displayedDue)}</b></p>
+          {displayedCredit > 0 && <p className="help">Youflix Credit iliyotumika: {money(displayedCredit)}</p>}
+          {paymentStatus === "completed" ? <p className="help">LYNX imethibitisha malipo. Kifurushi kitaanza baada ya Admin kuidhinisha ombi lako.</p>
+            : paymentStatus === "failed" || paymentStatus === "expired" ? <p className="help">Malipo hayakukamilika. Hakikisha namba na mtandao ni sahihi, kisha jaribu tena.</p>
+            : <p className="help">Angalia simu yako kwa ombi la malipo na weka PIN yako. Sandbox haitoi fedha halisi.</p>}
+          {paymentError && <p className="help" style={{ color: "#ff6b75" }}>{paymentError}</p>}
+          {paymentStatus === "completed" ? null : paymentStatus === "failed" || paymentStatus === "expired" || paymentError
+            ? <button className="btn" type="button" disabled={paymentBusy} onClick={() => startPayment(pendingRequest?.id)}>{paymentBusy ? "Inatuma..." : "Jaribu malipo tena"}</button>
+            : <button className="btn" type="button" disabled={paymentBusy} onClick={checkPayment}>{paymentBusy ? "Inaangalia..." : "Angalia hali ya malipo"}</button>}
+          <p className="help">Msaada: WhatsApp +255717001506.</p>
+        </div>      ) : (
         <>
           {hasActivePlan && (
             <div className="toggle" style={{ marginTop: 16 }}>
@@ -156,6 +180,14 @@ export default function Join({ onLogin, mode = "join" }) {
               <small>Hadi {new Date(current.ends_at).toLocaleDateString("sw-TZ")}</small>
             </div>
           )}
+          <label className="help" style={{ display: "grid", gap: 8, marginTop: 16 }}>
+            Mtandao wa simu wa kulipia
+            <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}
+              style={{ width: "100%", padding: 12, borderRadius: 10, background: "#151515", color: "#fff", border: "1px solid #555" }}>
+              <option value="tigopesa">Mixx by Yas</option><option value="mpesa">M-Pesa</option>
+              <option value="airtel">Airtel Money</option><option value="halopesa">HaloPesa</option>
+            </select>
+          </label>
           <div style={{ display: "grid", gap: 12, marginTop: 18 }}>
             {PLANS.map((p) => (
               <button key={p.id} type="button" onClick={() => setPlan(p.id)}
@@ -179,7 +211,7 @@ export default function Join({ onLogin, mode = "join" }) {
           </div>
           <p className="help">{hasActivePlan
             ? "Ombi lako litahitaji idhini ya Admin kabla ya kifurushi kubadilika."
-            : "Njia ya malipo itaelekezwa baada ya kuthibitishwa na huduma kwa wateja. Usitume fedha kabla ya kupata maelekezo rasmi."}</p>
+            : "Malipo yataanzishwa kwa ombi la PIN kwenye simu yako kupitia LYNX Pay Sandbox. Hakuna fedha halisi zitakazokatwa."}</p>
           <button className="btn" type="button" disabled={busy || loadingPending} onClick={request}>
             {busy ? "Inatuma ombi..." : hasActivePlan ? "Omba Kubadilishiwa Kifurushi" : "Omba Kifurushi"}
           </button>
